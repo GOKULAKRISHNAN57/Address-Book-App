@@ -1,36 +1,48 @@
 package AdressBookingSystem_.Controller;
 
+import AdressBookingSystem_.DTO.AddressBookDTO;
+import AdressBookingSystem_.Model.AddressBookData;
+import AdressBookingSystem_.Service.IAddressBookService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/addressbook")
 public class AddressBookController {
 
+    private final IAddressBookService addressBookService;
+
+    public AddressBookController(IAddressBookService addressBookService) {
+        this.addressBookService = addressBookService;
+    }
+
     @GetMapping
-    public String getAddressBookData() {
-        return "Get Address Book Data";
+    public List<AddressBookData> getAllContacts() {
+        return addressBookService.getAddressBookData();
     }
 
     @GetMapping("/{id}")
-    public String getAddressBookDataById(@PathVariable int id) {
-
-        return "Get Address Book Data By The Id : " + id;
+    public AddressBookData getContactById(@PathVariable int id) {
+        return addressBookService.getAddressBookDataById(id);
     }
 
     @PostMapping
-    public String addAddressBookData() {
-        return "Create Address Book Data";
+    public AddressBookData addContact(
+            @RequestBody AddressBookDTO dto) {
+        return addressBookService.createAddressBookData(dto);
     }
 
     @PutMapping("/{id}")
-    public String updateAddressBookData(@PathVariable int id) {
-
-        return "Update Address Book Data For The Id : " + id;
+    public AddressBookData updateContact(
+            @PathVariable int id,
+            @RequestBody AddressBookDTO dto) {
+        return addressBookService.updateAddressBookData(id, dto);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteAddressBookData(@PathVariable int id) {
-
-        return "Delete Address Book Data For The  Id : " + id;
+    public String deleteContact(@PathVariable int id) {
+        addressBookService.deleteAddressBookData(id);
+        return "Deleted Contact Id : " + id;
     }
 }

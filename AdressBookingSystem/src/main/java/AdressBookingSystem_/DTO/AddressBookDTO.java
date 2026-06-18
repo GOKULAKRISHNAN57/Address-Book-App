@@ -24,7 +24,6 @@ public class AddressBookDTO {
     }
 
     public String getCity() {
-
         return city;
     }
 
